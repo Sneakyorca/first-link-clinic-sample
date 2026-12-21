@@ -18,7 +18,7 @@ Everything still to confirm is marked on the page with a yellow highlighter or a
 | Street address | `[Street address]` in the "Address and contact" panel |
 | Phone and email | `+234 XXX XXX XXXX` and `[email address]` in the same panel |
 | Opening hours | Hours table (example times only) |
-| Booking time slots | `#f-time` dropdown: morning, afternoon and evening. Match these to the real hours. |
+| Booking time slots | "Preferred time" buttons in the form: Morning 8am–12pm, Afternoon 12pm–4pm, Evening 4pm–7pm. Match these to the real hours. |
 | HMOs | "HMO logo 1–8" tiles. Replace them with the clinic's real HMO partners and logos. |
 | Team | "Meet the team" cards: real names, roles and photos, only as the clinic supplies them |
 | Service details | "List of tests offered" (diagnostics), "Areas we cover" (home care), and the "Can I walk in?" FAQ answer |
@@ -28,6 +28,7 @@ Everything still to confirm is marked on the page with a yellow highlighter or a
 
 - The business facts come from an old directory listing: founded 2016, 11–20 staff, Gbagada Phase 2, and the seven services. Check them with the owners.
 - No doctor names, qualifications, accreditations, prices, success rates or reviews appear anywhere. The service descriptions are general and plain-language. Have the clinic confirm what each service actually includes. For example, which diagnostic tests they run in-house and whether home care is nurse-led or doctor-led.
+- The booking form asks who the appointment is for, the patient's name and phone, whether they've been before, the service, a preferred date and time slot, and optionally their HMO and a note.
 - The booking form doesn't store or send anything itself. It opens WhatsApp (`wa.me`) with a pre-filled message that the patient sends. If the browser blocks the pop-up, a "Tap here" link appears.
 - The emergency line (112) appears in the contact panel and the footer. The form says not to use it for emergencies.
 
@@ -38,8 +39,7 @@ All photos are **free stock images from Unsplash** (Unsplash License), loaded fr
 | Slot | Unsplash photo ID | Shows |
 | --- | --- | --- |
 | Hero | `photo-1631815588090-d4bfec5b1ccb` | Nurse checking a woman's blood pressure |
-| About (large) | `photo-1519494026892-80bbd2d6fd0d` | Clinic reception desk |
-| About (small) | `photo-1666887360742-974c8fce8e6b` | Nurse in blue scrubs with a stethoscope |
+| About | `photo-1519494026892-80bbd2d6fd0d` | Clinic reception desk |
 | Outpatient | `photo-1631217868264-e5b90bb7e133` | Doctor talking with a patient |
 | Maternity | `photo-1493894473891-10fc1e5dbd22` | Pregnant woman with hands in a heart shape on her bump |
 | Telemedicine | `photo-1576091160399-112ba8d25d1d` | Doctor holding a smartphone |
@@ -52,21 +52,20 @@ I didn't find a verified mother-and-baby photo, so maternity uses a pregnancy ph
 
 ## Design notes
 
-This redesign draws on the references supplied: Sandstorm's "10 best healthcare websites" (Mayo Clinic, MSK, Northwestern, Cleveland Clinic, Johns Hopkins) and the Pinterest "medical clinic website design" board. The Dribbble shot couldn't be viewed because it blocks automated visits.
+The design draws on the references supplied: Sandstorm's "10 best healthcare websites" (Mayo Clinic, MSK, Northwestern, Cleveland Clinic, Johns Hopkins) and the Pinterest "medical clinic website design" board. The Dribbble shot couldn't be viewed because it blocks automated visits.
 
-- **Hero (MSK and Mayo):** a large photo of a real person, the clinic name in an editorial serif, and a stack of plain action buttons (book, WhatsApp, hours and directions). A strip of reassurances overlaps its bottom edge.
+It deliberately avoids the look of template and AI-made sites: no pill shapes or big rounded cards, no soft shadows, no gradients, no fade-in animations, and no serif "editorial" headline.
+
+- **Hero (MSK and Mayo):** full-width and square-edged. The clinic name and three plain actions (book, WhatsApp, hours and directions) sit on dark lagoon beside a real photo. A flat facts bar follows.
 - **Service finder (Sandstorm's "organise around patient needs"):** services are listed in patients' own words ("I'm pregnant or a new mum", "I can't come in today"). Each opens a panel with what to expect and a "Book" button that fills in the booking form.
+- **Booking form:** grouped into "About the patient" and "The appointment", with tap-to-choose buttons for who it's for, first visit or returning, and time of day.
 - **Before your visit (Cleveland Clinic and Hopkins):** plain-language FAQs.
 - **Team and HMO slots (Pinterest clinic sites):** clearly marked placeholders, with no invented names, credentials or logos.
-- **Type:** Newsreader (serif) for headlines and Figtree for text, both from Google Fonts.
-- **Colour:** lagoon `#0B3D46`, teal `#0F7A70`, mint `#E4F1EE`, paper `#FBFCFB`, ink `#0F2A2F`. Sun yellow `#F5C451` is used only for the preview bar, the main booking action and placeholder marks.
+- **Type:** Source Sans 3 from Google Fonts, one family throughout, chosen for clear reading on phones.
+- **Shape:** 4px corners on buttons and fields; sections are divided by thin lines, not floating cards.
+- **Colour:** lagoon `#0B3D46`, teal `#0E7369`, mint `#EAF3F1`, light grey `#F4F6F6`, ink `#142B2F`. Sun yellow `#F5C451` is used only for the preview bar, the main booking action and placeholder marks.
 - **Layout:** phone-first. The sticky header has a menu button under 1000px, and a floating WhatsApp button shows on phones. The service finder supports arrow keys, focus is visible, and reduced-motion preferences are respected.
 
 ## Deploy
 
-Static site, so it deploys anywhere. With Vercel:
-
-```
-vercel deploy            # preview
-vercel deploy --prod     # production
-```
+Static site, so any static host works. On GitHub Pages: repository **Settings → Pages → Deploy from a branch → `main` / `(root)` → Save**. The site appears at `https://<username>.github.io/<repo-name>/` within a minute or two.
