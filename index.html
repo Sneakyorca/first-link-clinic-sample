@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First Link Medical Clinic | Family clinic in Gbagada, Lagos</title>
+  <meta name="description" content="First Link Medical Clinic is a family clinic in Gbagada Phase 2, Lagos, offering consultations, maternity care, diagnostics, telemedicine, home and elderly care since 2016.">
+  <meta name="theme-color" content="#0B6A66">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B6A66'/%3E%3Crect x='6' y='11' width='13' height='10' rx='5' fill='none' stroke='white' stroke-width='2.6'/%3E%3Crect x='13' y='11' width='13' height='10' rx='5' fill='none' stroke='%23A9D3CB' stroke-width='2.6'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --paper: #F6F8F7;
+      --white: #FFFFFF;
+      --ink: #12312F;
+      --ink-soft: #3E5654;
+      --teal: #0B6A66;
+      --teal-deep: #084C49;
+      --mist: #E2EEEB;
+      --glass: #A9D3CB;
+      --line: #D3E2DF;
+      --marker: #FFF1C2;
+      --marker-ink: #5E4500;
+      --marker-edge: #E9C861;
+      --wa: #1B8F4E;
+
+      --font: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --step--1: 0.875rem;
+      --step-0: 1.0625rem;
+      --step-1: 1.25rem;
+      --step-2: clamp(1.5rem, 1.2rem + 1.2vw, 1.875rem);
+      --step-3: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+      --step-4: clamp(2.5rem, 1.6rem + 4vw, 4.25rem);
+
+      --r-lg: 28px;
+      --r-md: 18px;
+      --r-sm: 10px;
+      --wrap: 1160px;
+      --gutter: clamp(1.25rem, 4vw, 2.5rem);
+      --header-h: 68px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: var(--step-0);
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--teal); text-underline-offset: 3px; }
+    a:hover { color: var(--teal-deep); }
+    h1, h2, h3 { line-height: 1.12; margin: 0; letter-spacing: -0.015em; }
+    h2 { font-size: var(--step-3); font-weight: 800; }
+    h3 { font-size: var(--step-1); font-weight: 700; letter-spacing: -0.005em; }
+    p { margin: 0; }
+    :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+
+    .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .skip { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--ink); color: #fff; padding: .6rem 1rem; border-radius: var(--r-sm); }
+    .skip:focus { top: 1rem; color: #fff; }
+
+    /* Placeholder marker: the one visual device that says "confirm this with the clinic" */
+    .ph {
+      background: var(--marker);
+      color: var(--marker-ink);
+      border-bottom: 2px dashed var(--marker-edge);
+      padding: 0 .3em;
+      border-radius: 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .confirm {
+      display: inline-flex; align-items: center; gap: .35em;
+      font-size: var(--step--1); font-weight: 700;
+      color: var(--marker-ink); background: var(--marker);
+      border: 1.5px dashed var(--marker-edge);
+      padding: .15em .6em; border-radius: 999px; white-space: nowrap;
+      vertical-align: middle;
+    }
+    .confirm::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: var(--marker-edge); }
+
+    /* Preview banner */
+    .preview-bar {
+      background: var(--ink); color: #E8F2F0;
+      font-size: var(--step--1); line-height: 1.4;
+    }
+    .preview-bar .wrap { display: flex; align-items: center; gap: 1rem; padding-block: .55rem; }
+    .preview-bar p { flex: 1; }
+    .preview-bar strong { color: #fff; }
+    .preview-bar button {
+      flex: none; display: grid; place-items: center;
+      width: 36px; height: 36px; margin-right: -8px;
+      background: transparent; border: 0; border-radius: 50%; color: #fff; cursor: pointer;
+    }
+    .preview-bar button:hover { background: rgba(255,255,255,.12); }
+    .preview-bar[hidden] { display: none; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(246, 248, 247, .92);
+      backdrop-filter: saturate(1.4) blur(10px);
+      -webkit-backdrop-filter: saturate(1.4) blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s;
+    }
+    .site-header.is-scrolled { border-bottom-color: var(--line); }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--ink); }
+    .brand:hover { color: var(--ink); }
+    .brand svg { flex: none; }
+    .brand-name { font-weight: 800; font-size: 1.0625rem; line-height: 1.1; letter-spacing: -0.01em; }
+    .brand-name small { display: block; font-weight: 500; font-size: .8125rem; color: var(--ink-soft); letter-spacing: 0; }
+
+    .nav-toggle {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font: inherit; font-weight: 700; font-size: var(--step--1);
+      color: var(--ink); background: var(--white);
+      border: 1.5px solid var(--line); border-radius: 999px;
+      padding: .5rem .9rem; cursor: pointer; min-height: 44px;
+    }
+    .nav-toggle .bars { width: 16px; height: 10px; position: relative; }
+    .nav-toggle .bars::before, .nav-toggle .bars::after {
+      content: ""; position: absolute; left: 0; right: 0; height: 2px; background: currentColor; border-radius: 2px;
+      transition: transform .2s, top .2s;
+    }
+    .nav-toggle .bars::before { top: 0; }
+    .nav-toggle .bars::after { top: 8px; }
+    .nav-toggle[aria-expanded="true"] .bars::before { top: 4px; transform: rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] .bars::after { top: 4px; transform: rotate(-45deg); }
+
+    .site-nav {
+      position: absolute; left: 0; right: 0; top: 100%;
+      background: var(--paper); border-bottom: 1px solid var(--line);
+      box-shadow: 0 18px 30px -20px rgba(18, 49, 47, .35);
+      display: none;
+    }
+    .site-nav.is-open { display: block; }
+    .site-nav ul { list-style: none; margin: 0; padding: .5rem var(--gutter) 1.25rem; }
+    .site-nav li + li { border-top: 1px solid var(--line); }
+    .site-nav a:not(.btn) { display: block; padding: .9rem 0; color: var(--ink); text-decoration: none; font-weight: 700; font-size: var(--step-1); }
+    .site-nav .nav-cta { border-top: 0; padding-top: .75rem; }
+    .site-nav .nav-cta .btn { width: 100%; }
+
+    @media (min-width: 900px) {
+      .nav-toggle { display: none; }
+      .site-nav { position: static; display: block; background: none; border: 0; box-shadow: none; }
+      .site-nav ul { display: flex; align-items: center; gap: 1.75rem; padding: 0; }
+      .site-nav li + li { border: 0; }
+      .site-nav a:not(.btn) { padding: .25rem 0; font-size: .9375rem; font-weight: 500; color: var(--ink-soft); }
+      .site-nav a:not(.btn):hover { color: var(--teal); }
+      .site-nav .nav-cta { padding: 0; margin-left: .25rem; }
+      .site-nav .nav-cta .btn { width: auto; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+      min-height: 52px; padding: .75rem 1.4rem;
+      font: inherit; font-weight: 700; font-size: 1rem; line-height: 1.2;
+      border-radius: 999px; border: 2px solid transparent;
+      text-decoration: none; cursor: pointer;
+      transition: background-color .15s, border-color .15s, color .15s;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-deep); color: #fff; }
+    .btn-ghost { background: var(--white); color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--wa); color: var(--ink); }
+    .btn-ghost svg { color: var(--wa); }
+    .btn-sm { min-height: 42px; padding: .5rem 1.1rem; font-size: .9375rem; }
+
+    /* Hero */
+    .hero { padding-block: clamp(1.75rem, 5vw, 4.5rem) clamp(3rem, 7vw, 6rem); }
+    .hero-grid { display: grid; gap: 2rem; }
+    .hero-place { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+    .pill {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: var(--mist); color: var(--teal-deep);
+      font-size: var(--step--1); font-weight: 700;
+      padding: .3rem .75rem; border-radius: 999px;
+    }
+    .hero h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
+    .hero h1 .line2 { display: block; color: var(--teal); }
+    .hero-lede { margin-top: 1.25rem; font-size: var(--step-1); line-height: 1.5; color: var(--ink-soft); max-width: 34ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+    .hero-actions .btn { flex: 1 1 220px; }
+    @media (min-width: 560px) { .hero-actions .btn { flex: 0 0 auto; } }
+
+    .hero-figure { position: relative; margin: 0; }
+    .hero-figure .frame {
+      position: relative; overflow: hidden;
+      border-radius: var(--r-lg) var(--r-lg) var(--r-lg) 120px;
+      aspect-ratio: 4 / 3.4; background: var(--mist);
+    }
+    .hero-figure img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 0%; }
+    .hero-figure::before {
+      content: ""; position: absolute; inset: 14px -8px -8px 14px;
+      border-radius: var(--r-lg) var(--r-lg) var(--r-lg) 120px;
+      border: 2px solid var(--glass); z-index: -1;
+    }
+    .hero-note {
+      position: absolute; left: 14px; bottom: 14px; right: 14px;
+      display: flex; align-items: center; gap: .75rem;
+      background: rgba(255,255,255,.95); color: var(--ink);
+      border-radius: var(--r-md); padding: .8rem 1rem;
+      box-shadow: 0 10px 30px -12px rgba(18,49,47,.35);
+      font-size: var(--step--1); line-height: 1.35;
+    }
+    .hero-note strong { display: block; font-size: .9375rem; }
+    .hero-note .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 5px var(--mist); }
+
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: 1.05fr .95fr; align-items: center; gap: 4rem; }
+      .hero-note { left: -36px; right: auto; bottom: 36px; max-width: 290px; }
+      .hero-figure .frame { aspect-ratio: 4 / 4.4; }
+    }
+
+    /* Sections */
+    .section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+    .section-head { max-width: 640px; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+    .section-head p { margin-top: .9rem; color: var(--ink-soft); font-size: var(--step-1); line-height: 1.5; }
+    .tint { background: var(--white); border-block: 1px solid var(--line); }
+
+    /* About */
+    .about-grid { display: grid; gap: 2rem; }
+    .about-photo { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 3 / 2; background: var(--mist); }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .about-copy p { font-size: var(--step-1); line-height: 1.6; color: var(--ink-soft); max-width: 36em; }
+    .about-copy p + p { margin-top: 1rem; }
+    .about-copy h2 { margin-bottom: 1.25rem; }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 2rem 0 0; }
+    .facts div { background: var(--mist); border-radius: var(--r-md); padding: 1rem 1.1rem; }
+    .facts dt { font-size: var(--step--1); color: var(--ink-soft); }
+    .facts dd { margin: .15rem 0 0; font-weight: 800; font-size: var(--step-1); line-height: 1.25; }
+    @media (min-width: 900px) {
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+      .about-photo { aspect-ratio: 4 / 5; }
+    }
+
+    /* Services */
+    .services { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+    .service {
+      display: grid; grid-template-columns: 104px 1fr; gap: 1rem; align-items: start;
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--r-md); padding: .75rem;
+    }
+    .service .thumb { border-radius: 12px; overflow: hidden; aspect-ratio: 1; background: var(--mist); }
+    .service .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .service h3 { margin-top: .25rem; }
+    .service p { margin-top: .35rem; color: var(--ink-soft); font-size: .9688rem; line-height: 1.5; }
+    .service-ask { background: var(--teal); border-color: var(--teal); color: #fff; grid-template-columns: 1fr; padding: 1.25rem; }
+    .service-ask h3 { color: #fff; }
+    .service-ask p { color: #D8ECE8; }
+    .service-ask .btn { margin-top: 1rem; background: #fff; color: var(--teal-deep); }
+    .service-ask .btn:hover { background: var(--mist); color: var(--teal-deep); }
+
+    @media (min-width: 640px) {
+      .services { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+      .service { grid-template-columns: 1fr; padding: 0; overflow: hidden; border-radius: var(--r-lg); }
+      .service .thumb { border-radius: 0; aspect-ratio: 16 / 10; }
+      .service .body { padding: 1.1rem 1.4rem 1.5rem; }
+      .service-ask { padding: 1.75rem; align-content: center; }
+    }
+    @media (min-width: 1000px) {
+      .services { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .service-lead { grid-column: span 2; grid-template-columns: 1.15fr 1fr; }
+      .service-lead .thumb { aspect-ratio: auto; height: 100%; min-height: 300px; }
+      .service-lead .body { align-self: center; padding: 2rem; }
+      .service-lead h3 { font-size: var(--step-2); }
+      .service-lead p { font-size: var(--step-0); }
+    }
+
+    /* HMOs */
+    .hmo-head { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+    .hmo-list { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin: 0; padding: 0; }
+    .hmo-list li {
+      background: var(--white); border: 1.5px dashed var(--marker-edge);
+      color: var(--ink); font-weight: 700; font-size: .9375rem;
+      padding: .55rem 1rem; border-radius: 999px;
+    }
+    .hmo-note { margin-top: 1.25rem; color: var(--ink-soft); font-size: var(--step--1); max-width: 60ch; }
+
+    /* Booking */
+    .book-grid { display: grid; gap: 2rem; }
+    .book-aside p { color: var(--ink-soft); font-size: var(--step-1); line-height: 1.5; margin-top: .9rem; max-width: 30em; }
+    .steps { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; gap: .9rem; counter-reset: step; }
+    .steps li { counter-increment: step; display: grid; grid-template-columns: 32px 1fr; gap: .8rem; align-items: start; color: var(--ink-soft); }
+    .steps li::before {
+      content: counter(step); display: grid; place-items: center;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--mist); color: var(--teal-deep); font-weight: 800; font-size: .9375rem;
+    }
+    .steps strong { color: var(--ink); }
+
+    .form-card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--r-lg); padding: clamp(1.25rem, 4vw, 2.25rem);
+      box-shadow: 0 30px 60px -40px rgba(11, 106, 102, .45);
+    }
+    .field { display: grid; gap: .4rem; }
+    .field + .field, .field-row, .field-row + .field { margin-top: 1.1rem; }
+    .field-row { display: grid; gap: 1.1rem; }
+    .field-row .field + .field { margin-top: 0; }
+    @media (min-width: 520px) { .field-row { grid-template-columns: 1fr 1fr; } }
+    label { font-weight: 700; font-size: .9375rem; }
+    label .opt { font-weight: 400; color: var(--ink-soft); }
+    input, select, textarea {
+      width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
+      background: var(--paper); border: 1.5px solid #BFD3CF; border-radius: 12px;
+      padding: .8rem .9rem; min-height: 52px;
+      transition: border-color .15s, background-color .15s;
+    }
+    select {
+      appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2312312F' stroke-width='2'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    input:hover, select:hover, textarea:hover { border-color: var(--teal); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); background: var(--white); box-shadow: 0 0 0 4px var(--mist); }
+    .field.has-error input, .field.has-error select { border-color: #B3261E; }
+    .error { display: none; color: #B3261E; font-size: var(--step--1); font-weight: 700; }
+    .field.has-error .error { display: block; }
+    .hint { font-size: var(--step--1); color: var(--ink-soft); }
+    .form-foot { margin-top: 1.5rem; display: grid; gap: .9rem; }
+    .form-foot .btn { width: 100%; }
+    .form-foot .hint { text-align: center; }
+    .form-status { margin-top: 1rem; padding: .8rem 1rem; border-radius: 12px; background: var(--mist); color: var(--teal-deep); font-weight: 700; font-size: .9375rem; }
+    .form-status[hidden] { display: none; }
+
+    @media (min-width: 900px) {
+      .book-grid { grid-template-columns: .85fr 1.15fr; gap: 4rem; align-items: start; }
+      .book-aside { position: sticky; top: calc(var(--header-h) + 2rem); }
+    }
+
+    /* Visit */
+    .visit-grid { display: grid; gap: 1.25rem; }
+    .panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.25rem, 4vw, 2rem); }
+    .panel h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+    .hours { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    .hours th, .hours td { text-align: left; padding: .75rem 0; border-bottom: 1px solid var(--line); font-size: 1rem; }
+    .hours th { font-weight: 500; color: var(--ink-soft); }
+    .hours td { text-align: right; font-weight: 700; white-space: nowrap; padding-left: 1rem; }
+    .hours tr:last-child th, .hours tr:last-child td { border-bottom: 0; }
+    .address { font-style: normal; margin-top: 1rem; line-height: 1.7; }
+    .contact-list { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: .6rem; }
+    .contact-list li { display: grid; grid-template-columns: 84px 1fr; gap: .5rem; align-items: baseline; }
+    .contact-list .ph { white-space: nowrap; justify-self: start; }
+    .contact-list span:first-child { color: var(--ink-soft); }
+    .emergency {
+      margin-top: 1.25rem; padding: .9rem 1rem; border-radius: 12px;
+      background: #FCEDEB; color: #7A1D17; font-size: .9375rem; line-height: 1.45;
+    }
+    .map {
+      border-radius: var(--r-lg); overflow: hidden; background: var(--mist);
+      border: 1px solid var(--line); min-height: 320px; position: relative;
+    }
+    .map iframe { display: block; width: 100%; height: 100%; min-height: 320px; border: 0; }
+    @media (min-width: 900px) {
+      .visit-grid { grid-template-columns: 1fr 1.2fr; grid-template-areas: "hours map" "contact map"; }
+      .visit-grid .panel:first-child { grid-area: hours; }
+      .visit-grid .panel:nth-child(2) { grid-area: contact; }
+      .map { grid-area: map; min-height: 100%; }
+    }
+    @media (min-width: 640px) and (max-width: 899px) {
+      .visit-grid { grid-template-columns: 1fr 1fr; }
+      .map { grid-column: 1 / -1; }
+    }
+
+    /* Footer */
+    .site-footer { background: var(--ink); color: #C9DCD9; padding-block: 3rem 6.5rem; font-size: .9375rem; }
+    .footer-grid { display: grid; gap: 1.5rem; }
+    .site-footer .brand, .site-footer .brand:hover { color: #fff; }
+    .site-footer .brand-name small { color: #9DBAB6; }
+    .site-footer .em { color: #fff; font-weight: 700; }
+    .site-footer a { color: #fff; }
+    .footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; border-top: 1px solid rgba(255,255,255,.14); padding-top: 1.25rem; margin-top: .5rem; }
+    .credit { color: #9DBAB6; font-size: var(--step--1); }
+    @media (min-width: 900px) {
+      .site-footer { padding-bottom: 3rem; }
+      .footer-grid { grid-template-columns: 1fr auto; align-items: center; }
+      .footer-meta { grid-column: 1 / -1; }
+    }
+
+    /* Floating WhatsApp, phones only */
+    .wa-fab {
+      position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 50; display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--wa); color: #fff; text-decoration: none; font-weight: 700;
+      padding: .85rem 1.15rem .85rem 1rem; border-radius: 999px;
+      box-shadow: 0 12px 28px -10px rgba(10, 60, 35, .6);
+    }
+    .wa-fab:hover { color: #fff; background: #167A42; }
+    @media (min-width: 900px) { .wa-fab { display: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="preview-bar" id="preview-bar" role="region" aria-label="Preview notice">
+    <div class="wrap">
+      <p><strong>Sample website preview.</strong> Photos are stock images; hours, HMOs and contact details are placeholders.</p>
+      <button type="button" id="preview-close" aria-label="Dismiss preview notice">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="First Link Medical Clinic, back to top">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#0B6A66"/>
+          <rect x="7" y="14" width="16" height="12" rx="6" fill="none" stroke="#fff" stroke-width="3"/>
+          <rect x="17" y="14" width="16" height="12" rx="6" fill="none" stroke="#A9D3CB" stroke-width="3"/>
+        </svg>
+        <span class="brand-name">First Link<small>Medical Clinic</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="bars" aria-hidden="true"></span> Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#hmo">HMOs</a></li>
+          <li><a href="#visit">Hours &amp; location</a></li>
+          <li class="nav-cta"><a class="btn btn-primary btn-sm" href="#book">Book an appointment</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-place">
+            <span class="pill">Gbagada Phase 2, Lagos</span>
+            <span class="pill">Family clinic since 2016</span>
+          </div>
+          <h1 id="hero-title">First Link <span class="line2">Medical Clinic</span></h1>
+          <p class="hero-lede">Unhurried, careful care for every member of your family, close to home.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#book">Book an appointment</a>
+            <a class="btn btn-ghost js-wa" href="#" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.73 2.73 0 0 0-.85 2.03 4.74 4.74 0 0 0 1 2.52 10.86 10.86 0 0 0 4.15 3.67c1.55.67 2.16.73 2.93.61.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <div class="frame">
+            <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?auto=format&fit=crop&w=1100&q=75" srcset="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?auto=format&fit=crop&w=550&q=75 550w, https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?auto=format&fit=crop&w=1100&q=75 1100w" sizes="(min-width: 900px) 50vw, 100vw" alt="A smiling nurse in blue scrubs checks a woman's blood pressure with an arm cuff and a wall-mounted gauge" width="1200" height="1000" fetchpriority="high">
+          </div>
+          <figcaption class="hero-note">
+            <span class="dot" aria-hidden="true"></span>
+            <span><strong>Walk-ins and appointments</strong>Opening hours <span class="ph">to confirm</span></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section tint" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <figure class="about-photo">
+          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=75" srcset="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=500&q=75 500w, https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=75 1000w" sizes="(min-width: 900px) 50vw, 100vw" alt="A bright, clean clinic reception area with a curved front desk and a lift beside it" width="1000" height="1250" loading="lazy">
+        </figure>
+        <div class="about-copy">
+          <h2 id="about-title">A family clinic for Gbagada, since 2016</h2>
+          <p>First Link Medical Clinic has looked after families in Gbagada Phase 2 since 2016. Our team of doctors, nurses and support staff see children, parents and grandparents under one roof, so your family's care stays in familiar hands.</p>
+          <p>When you need a specialist or a hospital, we link you to the right one and keep your records together.</p>
+          <dl class="facts">
+            <div><dt>Serving Gbagada since</dt><dd>2016</dd></div>
+            <div><dt>Our team</dt><dd>11–20 staff</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="services-title">How we can help</h2>
+          <p>Everyday care for the whole family, from a first check-up to support at home.</p>
+        </div>
+        <ul class="services">
+          <li class="service service-lead">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1000&q=75" alt="A doctor in a white coat holds a sheet of notes and smiles while talking with a patient in an examination room" width="800" height="600" loading="lazy"></div>
+            <div class="body">
+              <h3>Outpatient consultations</h3>
+              <p>See a doctor about a fever, a cough, a check-up or an ongoing condition like high blood pressure or diabetes, and leave with a clear plan.</p>
+            </div>
+          </li>
+          <li class="service">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1493894473891-10fc1e5dbd22?auto=format&fit=crop&w=800&q=75" alt="A pregnant woman in a brown jumper makes a heart shape with her hands over her bump" width="800" height="500" loading="lazy"></div>
+            <div class="body">
+              <h3>Maternity care</h3>
+              <p>Check-ups through your pregnancy, advice on what to expect, and care for you and your baby after the birth.</p>
+            </div>
+          </li>
+          <li class="service">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=75" alt="A doctor in a white coat and stethoscope holds a smartphone in both hands" width="800" height="500" loading="lazy"></div>
+            <div class="body">
+              <h3>Telemedicine</h3>
+              <p>Speak with a doctor by phone or video when you can't come in, for follow-ups, results and simple concerns.</p>
+            </div>
+          </li>
+          <li class="service">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=800&q=75" alt="Capped blood sample tubes standing in a yellow laboratory rack" width="800" height="500" loading="lazy"></div>
+            <div class="body">
+              <h3>Diagnostics</h3>
+              <p>Blood tests and other routine checks, so the doctor can find out what's going on and treat it properly.</p>
+            </div>
+          </li>
+          <li class="service">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=75" alt="Close-up of one person gently holding another person's hand in both of theirs" width="800" height="500" loading="lazy"></div>
+            <div class="body">
+              <h3>Home care</h3>
+              <p>A nurse or doctor visits you at home for check-ups, wound dressing or medication, when getting to the clinic is hard.</p>
+            </div>
+          </li>
+          <li class="service">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1576765607924-3f7b8410a787?auto=format&fit=crop&w=800&q=75" alt="An older man in a cream shirt rolls up his sleeve as a doctor gives him an injection, with two nurses beside them" width="800" height="500" loading="lazy"></div>
+            <div class="body">
+              <h3>Elderly care</h3>
+              <p>Regular, patient care for older family members, including medicine reviews and keeping long-term conditions in check.</p>
+            </div>
+          </li>
+          <li class="service">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1666214280391-8ff5bd3c0bf0?auto=format&fit=crop&w=800&q=75" alt="Two doctors in white coats at a desk, one pointing at a medical scan on a computer screen" width="800" height="500" loading="lazy"></div>
+            <div class="body">
+              <h3>Medical referrals</h3>
+              <p>If you need a specialist or a hospital, we refer you to the right place and send along your notes.</p>
+            </div>
+          </li>
+          <li class="service service-ask">
+            <div class="body">
+              <h3>Not sure what you need?</h3>
+              <p>Send us a message and our front desk will point you to the right service.</p>
+              <a class="btn js-wa" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- HMOs -->
+    <section class="section tint" id="hmo" aria-labelledby="hmo-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="hmo-head">
+            <h2 id="hmo-title">HMOs we accept</h2>
+            <span class="confirm">To confirm</span>
+          </div>
+          <p>Bring your HMO card to your visit. If your plan isn't listed, ask us before you come.</p>
+        </div>
+        <ul class="hmo-list" aria-label="Placeholder HMO names">
+          <li>HMO name 1</li>
+          <li>HMO name 2</li>
+          <li>HMO name 3</li>
+          <li>HMO name 4</li>
+          <li>HMO name 5</li>
+          <li>HMO name 6</li>
+          <li>HMO name 7</li>
+          <li>HMO name 8</li>
+        </ul>
+        <p class="hmo-note">Placeholder list. Real HMO names and logos go here once the clinic confirms its current partners.</p>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section class="section" id="book" aria-labelledby="book-title">
+      <div class="wrap book-grid">
+        <div class="book-aside">
+          <h2 id="book-title">Book an appointment</h2>
+          <p>Fill in the form and send it to us on WhatsApp. We'll reply to confirm a time that works for you.</p>
+          <ol class="steps">
+            <li><span><strong>Tell us what you need</strong> and when you'd like to come in.</span></li>
+            <li><span><strong>WhatsApp opens</strong> with your details written out. Check them and press send.</span></li>
+            <li><span><strong>We confirm your visit</strong> by message during opening hours.</span></li>
+          </ol>
+        </div>
+
+        <form class="form-card" id="book-form" novalidate>
+          <div class="field" data-field="name">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <span class="error" id="e-name">Enter your name so we know who to expect.</span>
+          </div>
+          <div class="field" data-field="phone">
+            <label for="f-phone">Phone number</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0801 234 5678" required>
+            <span class="error" id="e-phone">Enter a phone number we can call or message, for example 0801 234 5678.</span>
+          </div>
+          <div class="field" data-field="service">
+            <label for="f-service">Service</label>
+            <select id="f-service" name="service" required>
+              <option value="">Choose a service</option>
+              <option>Outpatient consultation</option>
+              <option>Maternity care</option>
+              <option>Telemedicine</option>
+              <option>Diagnostics</option>
+              <option>Home care</option>
+              <option>Elderly care</option>
+              <option>Medical referral</option>
+              <option>Not sure yet</option>
+            </select>
+            <span class="error" id="e-service">Choose a service, or pick "Not sure yet".</span>
+          </div>
+          <div class="field-row">
+            <div class="field" data-field="date">
+              <label for="f-date">Preferred date</label>
+              <input id="f-date" name="date" type="date" required>
+              <span class="error" id="e-date">Choose today or a later date.</span>
+            </div>
+            <div class="field" data-field="time">
+              <label for="f-time">Preferred time</label>
+              <select id="f-time" name="time" required>
+                <option value="">Choose a time</option>
+                <option>Morning (8am to 12pm)</option>
+                <option>Afternoon (12pm to 4pm)</option>
+                <option>Evening (4pm to 7pm)</option>
+              </select>
+              <span class="error" id="e-time">Choose a time of day.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-note">Short note <span class="opt">(optional)</span></label>
+            <textarea id="f-note" name="note" maxlength="400" placeholder="For example: follow-up visit, or my child has had a fever since Tuesday."></textarea>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+              Send request on WhatsApp
+            </button>
+            <p class="hint">Time slots are a guide until the clinic's hours are confirmed. Please don't use this form for emergencies.</p>
+          </div>
+          <p class="form-status" id="form-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Hours & location -->
+    <section class="section tint" id="visit" aria-labelledby="visit-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="visit-title">Opening hours and location</h2>
+          <p>Find us in Gbagada Phase 2, Lagos. Call or message ahead if it's your first visit and we'll help with directions.</p>
+        </div>
+        <div class="visit-grid">
+          <div class="panel">
+            <h3>Opening hours <span class="confirm">To confirm</span></h3>
+            <table class="hours">
+              <caption class="visually-hidden">Placeholder opening hours, to confirm</caption>
+              <tbody>
+                <tr><th scope="row">Monday to Friday</th><td><span class="ph">8:00am – 8:00pm</span></td></tr>
+                <tr><th scope="row">Saturday</th><td><span class="ph">9:00am – 4:00pm</span></td></tr>
+                <tr><th scope="row">Sunday &amp; public holidays</th><td><span class="ph">Closed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel">
+            <h3>Address and contact</h3>
+            <address class="address">
+              First Link Medical Clinic<br>
+              <span class="ph">[Street address]</span><br>
+              Gbagada Phase 2, Lagos
+            </address>
+            <ul class="contact-list">
+              <li><span>Phone</span><span class="ph">+234 XXX XXX XXXX</span></li>
+              <li><span>WhatsApp</span><span><a class="js-wa" href="#" target="_blank" rel="noopener">Send a message</a></span></li>
+              <li><span>Email</span><span class="ph">[email address]</span></li>
+            </ul>
+            <p class="emergency"><strong>Emergency?</strong> Go to the nearest hospital or call 112.</p>
+          </div>
+          <div class="map">
+            <iframe
+              title="Map of Gbagada Phase 2, Lagos"
+              src="https://maps.google.com/maps?q=Gbagada%20Phase%202%2C%20Lagos%2C%20Nigeria&z=15&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <a class="brand" href="#top">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#0B6A66"/>
+          <rect x="7" y="14" width="16" height="12" rx="6" fill="none" stroke="#fff" stroke-width="3"/>
+          <rect x="17" y="14" width="16" height="12" rx="6" fill="none" stroke="#A9D3CB" stroke-width="3"/>
+        </svg>
+        <span class="brand-name">First Link<small>Medical Clinic</small></span>
+      </a>
+      <p class="em">In an emergency, go to the nearest hospital or call 112.</p>
+      <div class="footer-meta">
+        <span>© 2026 First Link Medical Clinic, Gbagada Phase 2, Lagos</span>
+        <span class="credit">Sample design by Abdulmaleek</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-fab js-wa" href="#" target="_blank" rel="noopener" aria-label="Chat with First Link Medical Clinic on WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.73 2.73 0 0 0-.85 2.03 4.74 4.74 0 0 0 1 2.52 10.86 10.86 0 0 0 4.15 3.67c1.55.67 2.16.73 2.93.61.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+    WhatsApp
+  </a>
+
+  <script>
+    // The clinic's WhatsApp number, international format, digits only (no +, spaces or leading 0).
+    const WHATSAPP_NUMBER = "234XXXXXXXXXX";
+
+    (function () {
+      const waLink = (text) =>
+        "https://wa.me/" + WHATSAPP_NUMBER + (text ? "?text=" + encodeURIComponent(text) : "");
+
+      // Generic "Chat on WhatsApp" links
+      const greeting = "Hello First Link Medical Clinic, I have a question.";
+      document.querySelectorAll(".js-wa").forEach((a) => { a.href = waLink(greeting); });
+
+      // Preview banner (dismissal remembered for this browser tab)
+      const bar = document.getElementById("preview-bar");
+      try { if (sessionStorage.getItem("fl-preview-dismissed") === "1") bar.hidden = true; } catch (e) {}
+      document.getElementById("preview-close").addEventListener("click", () => {
+        bar.hidden = true;
+        try { sessionStorage.setItem("fl-preview-dismissed", "1"); } catch (e) {}
+      });
+
+      // Header border on scroll
+      const header = document.querySelector(".site-header");
+      const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // Mobile menu
+      const toggle = document.querySelector(".nav-toggle");
+      const nav = document.getElementById("site-nav");
+      const setMenu = (open) => {
+        toggle.setAttribute("aria-expanded", String(open));
+        nav.classList.toggle("is-open", open);
+      };
+      toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+      nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
+      });
+      window.matchMedia("(min-width: 900px)").addEventListener("change", (mq) => { if (mq.matches) setMenu(false); });
+
+      // Booking form -> WhatsApp
+      const form = document.getElementById("book-form");
+      const status = document.getElementById("form-status");
+      const dateInput = document.getElementById("f-date");
+      const pad = (n) => String(n).padStart(2, "0");
+      const now = new Date();
+      const today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+      dateInput.min = today;
+
+      const checks = {
+        name: (v) => v.trim().length >= 2,
+        phone: (v) => v.replace(/[^\d]/g, "").length >= 10,
+        service: (v) => v !== "",
+        date: (v) => v !== "" && v >= today,
+        time: (v) => v !== "",
+      };
+
+      const setError = (name, bad) => {
+        const field = form.querySelector('[data-field="' + name + '"]');
+        const input = form.elements[name];
+        field.classList.toggle("has-error", bad);
+        input.setAttribute("aria-invalid", String(bad));
+        if (bad) input.setAttribute("aria-describedby", "e-" + name);
+        else input.removeAttribute("aria-describedby");
+      };
+
+      Object.keys(checks).forEach((name) => {
+        const input = form.elements[name];
+        const evt = input.tagName === "SELECT" || input.type === "date" ? "change" : "input";
+        input.addEventListener(evt, () => {
+          if (input.closest(".field").classList.contains("has-error")) setError(name, !checks[name](input.value));
+        });
+      });
+
+      const prettyDate = (iso) => {
+        const [y, m, d] = iso.split("-").map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      };
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let firstBad = null;
+        Object.keys(checks).forEach((name) => {
+          const bad = !checks[name](form.elements[name].value);
+          setError(name, bad);
+          if (bad && !firstBad) firstBad = form.elements[name];
+        });
+        if (firstBad) { firstBad.focus(); return; }
+
+        const f = form.elements;
+        const lines = [
+          "Hello First Link Medical Clinic, I'd like to book an appointment.",
+          "",
+          "Name: " + f.name.value.trim(),
+          "Phone: " + f.phone.value.trim(),
+          "Service: " + f.service.value,
+          "Preferred date: " + prettyDate(f.date.value),
+          "Preferred time: " + f.time.value,
+        ];
+        if (f.note.value.trim()) lines.push("Note: " + f.note.value.trim());
+
+        const url = waLink(lines.join("\n"));
+        window.open(url, "_blank", "noopener");
+        status.innerHTML = 'WhatsApp is opening with your details. Press send there to request your appointment. <a target="_blank" rel="noopener">WhatsApp didn\'t open? Tap here.</a>';
+        status.querySelector("a").href = url;
+        status.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
