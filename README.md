@@ -14,8 +14,9 @@ Everything still to confirm is marked on the page with a yellow highlighter or a
 
 | What | Where in `index.html` |
 | --- | --- |
-| Street address | `[Street address]` in the "Address and contact" panel |
-| Phone and email | `+234 XXX XXX XXXX` and `[email address]` in the same panel, and the phone number in the booking section ("Prefer to call?") |
+| Street address | Not shown yet. The "Address and contact" panel gives only "First Link Medical Clinic, Gbagada Phase 2, Lagos". Add the street line under the clinic name once the clinic confirms it. |
+| Email | Not shown yet. Add an `Email` row to the contact list in the same panel once the clinic gives an address. |
+| Phone | `+234 XXX XXX XXXX` in the "Address and contact" panel and in the booking section ("Prefer to call?") |
 | Opening hours | Hours table (example times only). If the real hours change which days are closed, update `CLOSED_WEEKDAYS` too (see "Closed days" below). |
 | Time slots | "Preferred time" buttons in the form: Morning 8am–12pm, Afternoon 12pm–4pm, Evening 4pm–7pm. Match these to the real hours. |
 | Service details | "List of tests offered" (diagnostics), "Areas we cover" (home care), and the "Can I walk in?" FAQ answer |
@@ -67,7 +68,7 @@ All photos are **free stock images from Unsplash** (Unsplash License), loaded fr
 
 | Slot | Unsplash photo ID | Shows |
 | --- | --- | --- |
-| Hero | `photo-1631815588090-d4bfec5b1ccb` | Nurse checking a woman's blood pressure |
+| Hero | `photo-1643297654416-05795d62e39c` | Smiling Black woman doctor in a white coat holding up her stethoscope |
 | About | `photo-1519494026892-80bbd2d6fd0d` | Clinic reception desk |
 | Outpatient | `photo-1631217868264-e5b90bb7e133` | Doctor talking with a patient |
 | Maternity | `photo-1493894473891-10fc1e5dbd22` | Pregnant woman with hands in a heart shape on her bump |
@@ -77,7 +78,7 @@ All photos are **free stock images from Unsplash** (Unsplash License), loaded fr
 | Elderly care | `photo-1631217873436-b0fa88e71f0a` | Older couple talking with a doctor |
 | Referrals | `photo-1666214280557-f1b5022eb634` | Doctor explaining a scan to a colleague |
 
-I didn't find a verified mother-and-baby photo, so maternity uses a pregnancy photo. Unsplash's search needs a logged-in session, so the photos were picked from known free IDs.
+The hero was chosen to suit a Lagos family clinic. None of the free photos checked showed both a Black patient and a Black clinician, so it shows a Black doctor on her own; the clinic's own photo of its team with a patient would be better still. I didn't find a verified mother-and-baby photo, so maternity uses a pregnancy photo. Unsplash's search needs a logged-in session, so the photos were picked from known free IDs.
 
 ## Design notes
 

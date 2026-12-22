@@ -113,7 +113,7 @@
     .hero-facts li { display: flex; gap: 10px; align-items: center; }
     .hero-facts .icon { width: 18px; height: 18px; color: var(--cobalt); }
     .hero-photo { position: relative; margin: 0; }
-    .hero-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 30% 40%; border-radius: var(--r-lg); }
+    .hero-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; border-radius: var(--r-lg); }
     .hero-photo figcaption { position: absolute; left: 14px; bottom: 14px; background: rgba(15,30,51,.78); color: #fff; font-size: 12px; padding: 5px 9px; border-radius: 6px; }
     @media (min-width: 900px) {
       .hero-grid { grid-template-columns: 1.05fr 1fr; gap: 56px; }
@@ -393,7 +393,7 @@
             </ul>
           </div>
           <figure class="hero-photo">
-            <img width="1200" height="1050" fetchpriority="high" src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?auto=format&fit=crop&w=1200&q=75" alt="A nurse in blue scrubs checks a smiling woman's blood pressure with a wall-mounted gauge">
+            <img width="1200" height="1050" fetchpriority="high" src="https://images.unsplash.com/photo-1643297654416-05795d62e39c?auto=format&fit=crop&w=1200&h=1050&crop=faces&q=75" alt="A smiling doctor in a white coat holds up her stethoscope outside a glass-fronted building">
             <figcaption>Stock photo, to replace with the clinic's own</figcaption>
           </figure>
         </div>
@@ -671,11 +671,10 @@
             </div>
             <div class="visit-card">
               <h3><svg class="icon"><use href="#i-pin"/></svg>Address and contact</h3>
-              <p class="addr">First Link Medical Clinic<br><span class="ph">[Street address]</span><br>Gbagada Phase 2, Lagos</p>
+              <p class="addr">First Link Medical Clinic<br>Gbagada Phase 2, Lagos</p>
               <dl class="contact">
                 <dt>Phone</dt><dd><span class="ph">+234 XXX XXX XXXX</span></dd>
                 <dt>WhatsApp</dt><dd><a class="js-wa" href="#" target="_blank" rel="noopener">Send a message</a></dd>
-                <dt>Email</dt><dd><span class="ph">[email address]</span></dd>
               </dl>
             </div>
           </div>
@@ -787,10 +786,8 @@
         const last = new Date(d); last.setDate(d.getDate() - 1);
         const m1 = monthFmt.format(today), m2 = monthFmt.format(last);
         document.getElementById(strip.id === "q-days" ? "q-month" : "f-month").textContent = m1 === m2 ? m1 : m1.split(" ")[0] + " to " + m2;
-        const fade = () => strip.classList.toggle("more", strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4);
-        strip.addEventListener("scroll", fade, { passive: true });
-        addEventListener("resize", fade);
-        fade();
+        // Fade the right edge while the last day is off-screen (observed, so nothing forces a layout)
+        new IntersectionObserver(([e]) => strip.classList.toggle("more", e.intersectionRatio < 0.98), { root: strip, threshold: [0, 0.98] }).observe(strip.lastElementChild);
       });
 
       const form = document.getElementById("form");
