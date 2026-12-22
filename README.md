@@ -5,7 +5,7 @@ It's a single `index.html` with inline CSS and a little vanilla JS. There's no b
 
 ## Before showing it to the owners
 
-- **This is a sample.** A dismissible banner at the top says so. Remove the `preview-bar` block when the site goes live.
+- **This is a sample.** A dismissible banner at the top says so: "Sample website preview. Photos are stock images; opening hours, address, phone and email are placeholders." Remove the `<div class="notice" id="notice">` block when the site goes live.
 - The page uses `noindex` so search engines don't list the preview. Remove it for the real launch.
 
 ## Placeholders to replace
@@ -14,16 +14,44 @@ Everything still to confirm is marked on the page with a yellow highlighter or a
 
 | What | Where in `index.html` |
 | --- | --- |
-| WhatsApp number | `WHATSAPP_NUMBER` constant at the top of the `<script>` (currently `234XXXXXXXXXX`). Use digits only, international format, no `+` or leading 0. Every WhatsApp button and the booking form use it. |
 | Street address | `[Street address]` in the "Address and contact" panel |
-| Phone and email | `+234 XXX XXX XXXX` and `[email address]` in the same panel |
-| Opening hours | Hours table (example times only) |
-| Booking days and time slots | The day strips show every day, Sundays included; hide closed days once the hours are confirmed. |
+| Phone and email | `+234 XXX XXX XXXX` and `[email address]` in the same panel, and the phone number in the booking section ("Prefer to call?") |
+| Opening hours | Hours table (example times only). If the real hours change which days are closed, update `CLOSED_WEEKDAYS` too (see "Closed days" below). |
 | Time slots | "Preferred time" buttons in the form: Morning 8am–12pm, Afternoon 12pm–4pm, Evening 4pm–7pm. Match these to the real hours. |
-| HMOs | "HMO logo 1–8" tiles. Replace them with the clinic's real HMO partners and logos. |
-| Team | "Meet the team" cards: real names, roles and photos, only as the clinic supplies them |
 | Service details | "List of tests offered" (diagnostics), "Areas we cover" (home care), and the "Can I walk in?" FAQ answer |
 | Map | The embed searches for "Gbagada Phase 2, Lagos". Swap in the clinic's exact Google Maps location when known. |
+
+## WhatsApp number
+
+Every WhatsApp button (hero, service panels, contact panel, floating phone button) and the booking form use one constant at the top of the `<script>`:
+
+```js
+const WHATSAPP_NUMBER = "2349132999117";
+```
+
+It's currently set to a real number so people viewing the sample can test the buttons and the booking message. Change it to the clinic's own WhatsApp number before launch. Use digits only, in international format, with no `+`, spaces or leading 0.
+
+## Closed days
+
+The two day strips (the "Start a booking" bar under the hero and the "Preferred day" strip in the form) each offer 14 bookable days, starting today. Days the clinic is closed still appear in the strip, greyed out and marked "Closed", but can't be picked; the strip carries on until it has 14 open days.
+
+These are worked out automatically:
+- **Sundays**, set by `CLOSED_WEEKDAYS = [0]` near the top of the `<script>` (0 is Sunday, 6 is Saturday). Change it if the confirmed hours differ, for example `[]` if the clinic opens every day.
+- **Fixed-date public holidays:** New Year's Day (1 January), Workers' Day (1 May), Democracy Day (12 June), Independence Day (1 October), Christmas Day (25 December) and Boxing Day (26 December).
+- **Good Friday and Easter Monday**, calculated for each year.
+
+**Eid-el-Fitr, Eid-el-Kabir, Id-el-Maulud and substitute holidays** (when the Federal Government moves a holiday that falls on a weekend to a weekday) are announced each year, so the page can't predict them. Add them to the list next to `CLOSED_WEEKDAYS` once they're announced, as `"YYYY-MM-DD"` dates:
+
+```js
+const EXTRA_CLOSED_DATES = ["2027-03-10", "2027-03-11"];
+```
+
+(The dates above are only an example of the format.)
+
+## Team and HMO sections
+
+- **Team:** the "Meet the team" grid in the About section is hidden until the clinic supplies real profiles. To bring it back, find `<div class="team" hidden>` and remove `hidden`, then fill in the names, roles and photos the clinic provides. Don't add names or qualifications they haven't confirmed.
+- **HMOs:** the HMO section is a heading and one line: "Bring your HMO card and we'll check your cover." There's no list of HMOs. The booking form still has an optional HMO field, and the FAQ "Do you accept my HMO?" tells patients to bring their card or ask on WhatsApp. If the clinic later shares its HMO partners, they can be added under that line.
 
 ## Assumptions
 
