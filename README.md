@@ -18,7 +18,8 @@ Everything still to confirm is marked on the page with a yellow highlighter or a
 | Street address | `[Street address]` in the "Address and contact" panel |
 | Phone and email | `+234 XXX XXX XXXX` and `[email address]` in the same panel |
 | Opening hours | Hours table (example times only) |
-| Booking time slots | "Preferred time" buttons in the form: Morning 8am–12pm, Afternoon 12pm–4pm, Evening 4pm–7pm. Match these to the real hours. |
+| Booking days and time slots | The day strips show every day, Sundays included; hide closed days once the hours are confirmed. |
+| Time slots | "Preferred time" buttons in the form: Morning 8am–12pm, Afternoon 12pm–4pm, Evening 4pm–7pm. Match these to the real hours. |
 | HMOs | "HMO logo 1–8" tiles. Replace them with the clinic's real HMO partners and logos. |
 | Team | "Meet the team" cards: real names, roles and photos, only as the clinic supplies them |
 | Service details | "List of tests offered" (diagnostics), "Areas we cover" (home care), and the "Can I walk in?" FAQ answer |
@@ -28,7 +29,7 @@ Everything still to confirm is marked on the page with a yellow highlighter or a
 
 - The business facts come from an old directory listing: founded 2016, 11–20 staff, Gbagada Phase 2, and the seven services. Check them with the owners.
 - No doctor names, qualifications, accreditations, prices, success rates or reviews appear anywhere. The service descriptions are general and plain-language. Have the clinic confirm what each service actually includes. For example, which diagnostic tests they run in-house and whether home care is nurse-led or doctor-led.
-- The booking form asks who the appointment is for, the patient's name and phone, whether they've been before, the service, a preferred date and time slot, and optionally their HMO and a note.
+- The booking form asks who the appointment is for, the patient's name and phone, whether they've been before, the service, a preferred day (picked from a strip of the next 14 days) and time slot, and optionally their HMO and a note.
 - The booking form doesn't store or send anything itself. It opens WhatsApp (`wa.me`) with a pre-filled message that the patient sends. If the browser blocks the pop-up, a "Tap here" link appears.
 - The emergency line (112) appears in the contact panel and the footer. The form says not to use it for emergencies.
 
@@ -52,19 +53,20 @@ I didn't find a verified mother-and-baby photo, so maternity uses a pregnancy ph
 
 ## Design notes
 
-The design draws on the references supplied: Sandstorm's "10 best healthcare websites" (Mayo Clinic, MSK, Northwestern, Cleveland Clinic, Johns Hopkins) and the Pinterest "medical clinic website design" board. The Dribbble shot couldn't be viewed because it blocks automated visits.
+Research for this version: Carbon Health, Parsley Health, Tia and Evercare Hospital Lekki (live sites), plus the earlier Sandstorm "10 best healthcare websites" list and the Pinterest clinic board. One Medical, Livi, Reliance Health and the Awwwards clinic entry block automated visits, so they weren't reviewed.
 
-It deliberately avoids the look of template and AI-made sites: no pill shapes or big rounded cards, no soft shadows, no gradients, no fade-in animations, and no serif "editorial" headline.
+What it borrows:
+- **Booking in the very first screen (Carbon Health):** under the hero, a "Start a booking" bar takes a service and a day from a strip of real dates, then fills in the full form below.
+- **Services as a large typed index on a colour block (Carbon Health):** seven services on deep cobalt; choosing one opens a panel with a photo, what to expect and a "Book" button that preselects the service.
+- **Quiet, smaller type and generous space (Parsley Health).**
+- **Big plain actions and a clear emergency line (Evercare, Lagos).**
 
-- **Hero (MSK and Mayo):** full-width and square-edged. The clinic name and three plain actions (book, WhatsApp, hours and directions) sit on dark lagoon beside a real photo. A flat facts bar follows.
-- **Service finder (Sandstorm's "organise around patient needs"):** services are listed in patients' own words ("I'm pregnant or a new mum", "I can't come in today"). Each opens a panel with what to expect and a "Book" button that fills in the booking form.
-- **Booking form:** grouped into "About the patient" and "The appointment", with tap-to-choose buttons for who it's for, first visit or returning, and time of day.
-- **Before your visit (Cleveland Clinic and Hopkins):** plain-language FAQs.
-- **Team and HMO slots (Pinterest clinic sites):** clearly marked placeholders, with no invented names, credentials or logos.
-- **Type:** Source Sans 3 from Google Fonts, one family throughout, chosen for clear reading on phones.
-- **Shape:** 4px corners on buttons and fields; sections are divided by thin lines, not floating cards.
-- **Colour:** lagoon `#0B3D46`, teal `#0E7369`, mint `#EAF3F1`, light grey `#F4F6F6`, ink `#142B2F`. Sun yellow `#F5C451` is used only for the preview bar, the main booking action and placeholder marks.
-- **Layout:** phone-first. The sticky header has a menu button under 1000px, and a floating WhatsApp button shows on phones. The service finder supports arrow keys, focus is visible, and reduced-motion preferences are respected.
+It's built to look clinical and functional rather than like a lifestyle brand, so it doesn't share the warm, photo-led look of cake, spa, salon or restaurant sites.
+
+- **Type:** Instrument Sans from Google Fonts, one family throughout. Body text is 15px; small print 12.5–13px.
+- **Colour:** cobalt `#1D4ED1`, deep cobalt `#10297A`, ink `#0F1E33`, cool grey `#F3F6FA`, pale blue `#E7EDFC`. Red `#C42F28` is used only for emergency messages; WhatsApp green `#15834A` only for WhatsApp actions; yellow marks placeholders.
+- **Shape:** 14px corners on panels and photos, 8px on buttons and fields. No drop shadows except the floating WhatsApp button.
+- **Layout:** phone-first. The sticky header has a menu button under 980px, and a floating WhatsApp button shows on phones. The service index supports arrow keys, focus is visible, and reduced-motion preferences are respected.
 
 ## Deploy
 
