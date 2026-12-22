@@ -154,6 +154,10 @@
     .days span small { font-size: 11.5px; color: var(--ink-3); font-weight: 500; }
     .days span b { font-size: 16px; font-weight: 600; }
     .days label:hover span { border-color: var(--cobalt); }
+    .days label.closed { cursor: not-allowed; }
+    .days label.closed span { background: var(--bg); border-style: dashed; border-color: #C7D1DE; color: #8A96A6; }
+    .days label.closed span small { color: #8A96A6; }
+    .days label.closed span b { font-weight: 500; text-decoration: line-through; }
     .days input:checked + span { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
     .days input:checked + span small { color: #DCE6FF; }
     .days input:focus-visible + span { outline: 2px solid var(--cobalt); outline-offset: 2px; }
@@ -408,7 +412,7 @@
             </div>
             <div class="q-field">
               <span class="q-label" id="q-day-label">Day <span class="days-month" id="q-month"></span></span>
-              <div class="days" id="q-days" role="radiogroup" aria-labelledby="q-day-label" data-count="7" data-name="qday"></div>
+              <div class="days" id="q-days" role="radiogroup" aria-labelledby="q-day-label" data-count="14" data-name="qday"></div>
             </div>
             <button class="btn btn-primary" type="submit">Continue booking</button>
           </form>
@@ -714,6 +718,13 @@
     // The clinic's WhatsApp number, international format, digits only (no +, spaces or leading 0).
     const WHATSAPP_NUMBER = "234XXXXXXXXXX";
 
+    // Days the booking strips show as closed. Sundays and fixed-date Nigerian public holidays,
+    // Good Friday and Easter Monday are worked out automatically. Eid-el-Fitr, Eid-el-Kabir,
+    // Id-el-Maulud and any substitute holidays are announced each year by the Federal Government:
+    // add those dates here as "YYYY-MM-DD" once announced.
+    const CLOSED_WEEKDAYS = [0]; // 0 = Sunday
+    const EXTRA_CLOSED_DATES = [];
+
     (function () {
       const waLink = (text) => "https://wa.me/" + WHATSAPP_NUMBER + (text ? "?text=" + encodeURIComponent(text) : "");
       document.querySelectorAll(".js-wa").forEach((a) => { a.href = waLink("Hello First Link Medical Clinic, I have a question."); });
@@ -742,23 +753,44 @@
         SERVICES.forEach((s) => sel.add(new Option(s, s)));
       });
 
-      // Day strips, starting today
+      // Day strips, starting today. Closed days are shown but can't be picked,
+      // and each strip keeps going until it holds data-count bookable days.
       const pad = (n) => String(n).padStart(2, "0");
       const iso = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
       const monthFmt = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" });
       const wdFmt = new Intl.DateTimeFormat("en-GB", { weekday: "short" });
       const longFmt = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      const easter = (y) => { // Western Easter Sunday (anonymous Gregorian algorithm)
+        const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+        const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+        const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+        const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+        return new Date(y, month - 1, day, 12);
+      };
+      const holidayCache = {};
+      const holidays = (y) => holidayCache[y] || (holidayCache[y] = (() => {
+        const set = new Set(["01-01", "05-01", "06-12", "10-01", "12-25", "12-26"].map((md) => y + "-" + md));
+        const e = easter(y), gf = new Date(e), em = new Date(e);
+        gf.setDate(e.getDate() - 2); em.setDate(e.getDate() + 1);
+        set.add(iso(gf)); set.add(iso(em));
+        return set;
+      })());
+      const isClosed = (d) => CLOSED_WEEKDAYS.includes(d.getDay()) || holidays(d.getFullYear()).has(iso(d)) || EXTRA_CLOSED_DATES.includes(iso(d));
       const today = new Date(); today.setHours(12, 0, 0, 0);
       document.querySelectorAll(".days").forEach((strip) => {
         const count = +strip.dataset.count, name = strip.dataset.name;
-        for (let i = 0; i < count; i++) {
-          const d = new Date(today); d.setDate(today.getDate() + i);
+        const d = new Date(today);
+        let open = 0, guard = 0;
+        while (open < count && guard++ < 120) {
+          const closed = isClosed(d);
           const label = document.createElement("label");
-          label.innerHTML = '<input type="radio" name="' + name + '" value="' + iso(d) + '"><span><small>' + (i === 0 ? "Today" : wdFmt.format(d)) + "</small><b>" + d.getDate() + "</b></span>";
-          label.querySelector("input").setAttribute("aria-label", longFmt.format(d));
+          label.innerHTML = '<input type="radio" name="' + name + '" value="' + iso(d) + '"' + (closed ? " disabled" : "") + '><span><small>' + (closed ? "Closed" : iso(d) === iso(today) ? "Today" : wdFmt.format(d)) + "</small><b>" + d.getDate() + "</b></span>";
+          label.querySelector("input").setAttribute("aria-label", longFmt.format(d) + (closed ? ", clinic closed" : ""));
+          if (closed) { label.classList.add("closed"); label.title = "Clinic closed"; } else open++;
           strip.appendChild(label);
+          d.setDate(d.getDate() + 1);
         }
-        const last = new Date(today); last.setDate(today.getDate() + count - 1);
+        const last = new Date(d); last.setDate(d.getDate() - 1);
         const m1 = monthFmt.format(today), m2 = monthFmt.format(last);
         document.getElementById(strip.id === "q-days" ? "q-month" : "f-month").textContent = m1 === m2 ? m1 : m1.split(" ")[0] + " to " + m2;
         const fade = () => strip.classList.toggle("more", strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4);
