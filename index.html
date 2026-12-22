@@ -228,11 +228,9 @@
     @media (min-width: 760px) { .team-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
 
     /* HMO */
-    .hmo { display: grid; gap: 28px; }
-    .hmo-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .hmo-grid li { background: #fff; border: 1px solid var(--line); border-radius: var(--r); min-height: 76px; display: grid; place-content: center; text-align: center; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
-    .hmo-grid li small { display: block; font-weight: 500; font-size: 11.5px; color: var(--mark-ink); }
-    @media (min-width: 900px) { .hmo { grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: center; } .hmo-grid { grid-template-columns: repeat(4, 1fr); } }
+    .hmo { display: grid; gap: 12px; }
+    .hmo-line { font-size: 16.5px; color: var(--ink-2); max-width: 44ch; }
+    @media (min-width: 900px) { .hmo { grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: center; } }
 
     /* Booking */
     .book { display: grid; gap: 32px; }
@@ -390,7 +388,7 @@
             </div>
             <ul class="hero-facts">
               <li><svg class="icon"><use href="#i-family"/></svg><span>Children, parents and grandparents</span></li>
-              <li><svg class="icon"><use href="#i-shield"/></svg><span>HMO patients welcome <span class="ph">list to confirm</span></span></li>
+              <li><svg class="icon"><use href="#i-shield"/></svg><span>HMO patients welcome</span></li>
               <li><svg class="icon"><use href="#i-video"/></svg><span>Telemedicine and home visits</span></li>
             </ul>
           </div>
@@ -539,7 +537,7 @@
           </div>
         </div>
 
-        <div class="team">
+        <div class="team" hidden>
           <div class="team-head"><h3>Meet the team</h3><span class="tag">Profiles to add</span></div>
           <div class="team-grid">
             <div class="person"><div class="ph-photo"><span><svg class="icon"><use href="#i-user"/></svg>Photo to add</span></div><b>Doctor's name</b><span class="role">Role and qualifications <span class="ph">to confirm</span></span></div>
@@ -555,13 +553,9 @@
       <div class="wrap">
         <div class="hmo">
           <div>
-            <h2 id="hmo-title">HMOs we accept <span class="tag">List to confirm</span></h2>
-            <p class="muted" style="margin-top:12px;max-width:44ch">Bring your HMO card to your visit. If your plan isn't listed, message us before you come and we'll check for you.</p>
+            <h2 id="hmo-title">HMOs we accept</h2>
           </div>
-          <ul class="hmo-grid">
-            <li>HMO logo 1<small>to confirm</small></li><li>HMO logo 2<small>to confirm</small></li><li>HMO logo 3<small>to confirm</small></li><li>HMO logo 4<small>to confirm</small></li>
-            <li>HMO logo 5<small>to confirm</small></li><li>HMO logo 6<small>to confirm</small></li><li>HMO logo 7<small>to confirm</small></li><li>HMO logo 8<small>to confirm</small></li>
-          </ul>
+          <p class="hmo-line">Bring your HMO card and we'll check your cover.</p>
         </div>
       </div>
     </section>
@@ -650,7 +644,7 @@
           </div>
           <div class="faq-list">
             <details open><summary>What should I bring to my appointment?</summary><div class="ans">Bring your HMO card if you have one, a list of any medicines you take, and any recent test results or hospital letters. For children, bring their health or immunisation card.</div></details>
-            <details><summary>Do you accept my HMO?</summary><div class="ans">We're confirming our current HMO list. Until it's published here, send us your HMO name on WhatsApp and we'll check before you come.</div></details>
+            <details><summary>Do you accept my HMO?</summary><div class="ans">Bring your HMO card to your visit. If you'd like to check before you come, send us your HMO name on WhatsApp and we'll check your cover.</div></details>
             <details><summary>Can I walk in without booking?</summary><div class="ans"><span class="ph">To confirm with the clinic.</span> Booking ahead on WhatsApp helps us keep your waiting time short.</div></details>
             <details><summary>How does a telemedicine appointment work?</summary><div class="ans">Book with the form and choose "Telemedicine". We'll message you to agree a time, then a doctor calls you by phone or video. If they think you need to be seen in person, they'll tell you.</div></details>
             <details><summary>What should I do in an emergency?</summary><div class="ans">Go to the nearest hospital or call 112 straight away. Don't wait for a reply to a WhatsApp message.</div></details>
@@ -716,7 +710,7 @@
 
   <script>
     // The clinic's WhatsApp number, international format, digits only (no +, spaces or leading 0).
-    const WHATSAPP_NUMBER = "234XXXXXXXXXX";
+    const WHATSAPP_NUMBER = "2349132999117";
 
     // Days the booking strips show as closed. Sundays and fixed-date Nigerian public holidays,
     // Good Friday and Easter Monday are worked out automatically. Eid-el-Fitr, Eid-el-Kabir,
