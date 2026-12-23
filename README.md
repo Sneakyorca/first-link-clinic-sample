@@ -5,7 +5,7 @@ It's a single `index.html` with inline CSS and a little vanilla JS. There's no b
 
 ## Before showing it to the owners
 
-- **This is a sample.** A dismissible banner at the top says so: "Sample website preview. Photos are stock images; opening hours, address, phone and email are placeholders." Remove the `<div class="notice" id="notice">` block when the site goes live.
+- **This is a sample.** A dismissible banner at the top says so: "Sample website preview. Photos are stock images; opening hours and the phone number are placeholders." Remove the `<div class="notice" id="notice">` block when the site goes live.
 - The page uses `noindex` so search engines don't list the preview. Remove it for the real launch.
 
 ## Placeholders to replace
